@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { fmt, SEVERITY_COLORS, SEVERITIES } from '../utils';
 
 export interface LinePoint {
@@ -15,7 +14,6 @@ interface LineChartProps {
 }
 
 export function LineChart({ points, title, testId }: LineChartProps) {
-  const gradientId = useId().replace(/:/g, '');
   const width = 300;
   const height = 170;
   const left = 40;
@@ -61,19 +59,20 @@ export function LineChart({ points, title, testId }: LineChartProps) {
       data-testid={testId}
     >
       <title>{title}</title>
-      <defs>
-        <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0%" stopColor="#edf3fb" />
-          <stop offset="100%" stopColor="#f7faff" />
-        </linearGradient>
-      </defs>
-      <rect x={left} y={top} width={plotWidth} height={plotHeight} fill={`url(#${gradientId})`} opacity="0.55" />
+      <rect
+        x={left}
+        y={top}
+        width={plotWidth}
+        height={plotHeight}
+        className="chart-plot"
+        opacity="0.6"
+      />
       {[0, 1, 2, 3].map((step) => {
         const y = top + (plotHeight * step) / 3;
         const label = maxValue * (1 - step / 3);
         return (
           <g key={step}>
-            <line x1={left} y1={y} x2={width - right} y2={y} stroke="#e5ebf3" />
+            <line x1={left} y1={y} x2={width - right} y2={y} className="chart-grid" />
             <text x={left - 5} y={y + 3} textAnchor="end">
               {fmt(label, 2)}
             </text>

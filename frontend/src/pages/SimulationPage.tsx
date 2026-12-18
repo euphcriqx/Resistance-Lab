@@ -289,7 +289,7 @@ export function SimulationPage() {
           </p>
         </section>
 
-        <section className="card">
+        <section className="card circuit-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <h2>DC series circuit</h2>
@@ -303,33 +303,33 @@ export function SimulationPage() {
               role="img"
               aria-label="DC series circuit with source contact resistor and load"
             >
-              <g fill="none" stroke="#7791b7" strokeWidth="2.5">
+              <g className="circuit-wires" fill="none" strokeWidth="2.5">
                 <path d="M120 55H255m150 0h135v105H120V55" />
                 <path d="M135 100v-24m0 48v-24" />
                 <path d="M260 55l10-12 13 24 13-24 13 24 13-24 13 24 13-12" />
                 <path d="M510 72h20v68h-20z" />
                 <path d="M260 25v30m146-30v30M260 25h146" strokeDasharray="5 4" />
               </g>
-              <circle cx="135" cy="112" r="26" fill="white" stroke="#7791b7" strokeWidth="2" />
-              <text x="127" y="108" fill="#536c91" fontSize="17">
+              <circle className="circuit-source" cx="135" cy="112" r="26" strokeWidth="2" />
+              <text x="127" y="108" fontSize="17">
                 +
               </text>
-              <text x="128" y="124" fill="#536c91" fontSize="17">
+              <text x="128" y="124" fontSize="17">
                 −
               </text>
-              <text x="274" y="17" fill="#2458d3" fontSize="12">
+              <text className="circuit-accent" x="274" y="17" fontSize="12">
                 ΔV across contact
               </text>
-              <text x="290" y="82" fill="#2458d3" fontSize="12">
+              <text className="circuit-accent" x="290" y="82" fontSize="12">
                 R contact
               </text>
-              <text x="490" y="161" fill="#536c91" fontSize="12">
+              <text x="490" y="161" fontSize="12">
                 R load
               </text>
-              <text x="72" y="190" fill="#536c91" fontSize="12" id="diagramVoltage">
+              <text x="72" y="190" fontSize="12" id="diagramVoltage">
                 {Number(config.voltage) || config.voltage} V DC
               </text>
-              <text x="315" y="166" fill="#536c91" fontSize="13">
+              <text x="315" y="166" fontSize="13">
                 I →
               </text>
             </svg>

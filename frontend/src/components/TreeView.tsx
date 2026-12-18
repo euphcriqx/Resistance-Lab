@@ -129,22 +129,25 @@ export function TreeView({ tree }: { tree: DecisionTreeExport | null | undefined
               y1={edge.y1}
               x2={edge.x2}
               y2={edge.y2}
-              stroke="#9fb2ca"
+              className="tree-edge"
               strokeWidth="1.4"
             />
           ))}
           {nodes.map(({ node, x, y }) => {
             const isLeaf = !node.left && !node.right;
             const isFaulty = node.predicted_class === 1;
-            const fill = isFaulty ? '#fff1d8' : '#e6f5f2';
-            const stroke = isFaulty ? '#b86d0a' : '#137d76';
             const featureShort = node.feature ? FEATURE_SHORT_LABELS[node.feature] ?? node.feature : '';
             const firstLine = isLeaf
               ? `Leaf · ${node.predicted_label}`
               : `${featureShort} ≤ ${fmt(node.threshold, 4)}`;
             const centerX = x + NODE_WIDTH / 2;
             return (
-              <g key={node.id} data-testid={`tree-node-${node.id}`} data-feature={node.feature ?? 'leaf'}>
+              <g
+                key={node.id}
+                className={isFaulty ? 'tn faulty' : 'tn ok'}
+                data-testid={`tree-node-${node.id}`}
+                data-feature={node.feature ?? 'leaf'}
+              >
                 <title>
                   {isLeaf
                     ? `Leaf predicting ${node.predicted_label}`
@@ -157,24 +160,23 @@ export function TreeView({ tree }: { tree: DecisionTreeExport | null | undefined
                   width={NODE_WIDTH}
                   height={NODE_HEIGHT}
                   rx="8"
-                  fill={fill}
-                  stroke={stroke}
+                  className="tree-node-box"
                   strokeWidth={isLeaf ? 2.1 : 1.3}
                 />
                 <text
                   x={centerX}
                   y={y + 16}
                   textAnchor="middle"
+                  className="tn-title"
                   fontSize="9.5"
                   fontWeight={isLeaf ? 650 : 700}
-                  fill="#1b2940"
                 >
                   {firstLine}
                 </text>
-                <text x={centerX} y={y + 32} textAnchor="middle" fontSize="9" fill="#536c91">
+                <text x={centerX} y={y + 32} textAnchor="middle" className="tn-meta" fontSize="9">
                   impurity {fmt(node.impurity, 3)} · n={node.samples}
                 </text>
-                <text x={centerX} y={y + 48} textAnchor="middle" fontSize="9" fill="#425777">
+                <text x={centerX} y={y + 48} textAnchor="middle" className="tn-counts" fontSize="9">
                   Normal {node.counts[0]} · Faulty {node.counts[1]}
                 </text>
               </g>
