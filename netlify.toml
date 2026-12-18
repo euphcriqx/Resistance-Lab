@@ -1,0 +1,7 @@
+# The deployable web app lives in /frontend (React + Vite).
+# Without these settings Netlify published the repository root, which has no
+# index.html, so every visit returned "Page not found" (404).
+[build]
+  base = "frontend"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
