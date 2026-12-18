@@ -124,6 +124,8 @@ function WorkspaceLayout({
               className={page === item.id ? 'active' : undefined}
               data-page={item.id}
               aria-current={page === item.id ? 'page' : undefined}
+              aria-label={item.label}
+              title={item.label}
               onClick={() => setPage(item.id)}
             >
               <span className="icon">

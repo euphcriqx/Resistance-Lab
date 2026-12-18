@@ -88,7 +88,7 @@ export function EvaluationPage() {
       </p>
       {activeOptions.length > 0 && (
         <div className="toolbar">
-          <div className="field" style={{ minWidth: 330 }}>
+          <div className="field">
             <label htmlFor="evaluationModelSelect">Model to evaluate</label>
             <select
               id="evaluationModelSelect"

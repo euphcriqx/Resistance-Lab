@@ -179,6 +179,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
 }
 
 button,
@@ -413,6 +414,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
@@ -423,8 +425,11 @@ button {
   color: var(--faint);
 }
 .crumb strong {
+  min-width: 0;
   color: var(--ink);
   font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topbar-actions {
@@ -1001,6 +1006,8 @@ h3 {
    13. Tables
    -------------------------------------------------------------------------- */
 .tablewrap {
+  width: 100%;
+  max-width: 100%;
   max-height: 400px;
   overflow: auto;
   border: 1px solid var(--line);
@@ -1591,8 +1598,48 @@ tbody tr:last-child td {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --topbar-h: 56px;
+  }
+  .main {
+    margin-left: 0;
+  }
+  .sidebar {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    padding: 6px max(8px, env(safe-area-inset-right))
+      calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+  .brand,
+  .navcaption,
+  .project {
+    display: none;
+  }
+  .nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .nav button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 5px 2px;
+  }
+  .nav button.active::before {
+    left: 50%;
+    top: auto;
+    bottom: -6px;
+    width: 20px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 3px 3px 0 0;
+  }
   .content {
-    padding: 18px 14px 44px;
+    padding: 18px 14px calc(92px + env(safe-area-inset-bottom));
   }
   .topbar {
     padding: 0 14px;
@@ -1602,6 +1649,10 @@ tbody tr:last-child td {
   }
   .status-pill {
     display: none;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
   }
   .formgrid,
   .formgrid.three,
@@ -1622,11 +1673,37 @@ tbody tr:last-child td {
   .card {
     padding: 16px;
   }
+  .section-head {
+    align-items: stretch;
+  }
+  .section-head .field,
+  .toolbar .field,
+  .pilot-runs .field {
+    width: 100%;
+    min-width: 0;
+  }
+  .toolbar {
+    align-items: stretch;
+  }
+  .toolbar .btn {
+    width: 100%;
+  }
+  .field input,
+  .field select,
+  .btn {
+    min-height: 44px;
+  }
   h1 {
     font-size: 25px;
   }
   .importance-row {
     grid-template-columns: 1fr 1.4fr 50px;
+  }
+  .toast {
+    right: 14px;
+    left: 14px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    max-width: none;
   }
 }
 
@@ -1637,5 +1714,15 @@ tbody tr:last-child td {
   .kvgrid,
   .grid3 {
     grid-template-columns: 1fr;
+  }
+  .crumb > span:first-child,
+  .crumb .sep {
+    display: none;
+  }
+  .importance-row {
+    grid-template-columns: minmax(0, 1fr) 56px;
+  }
+  .importance-row > span {
+    grid-column: 1 / -1;
   }
 }

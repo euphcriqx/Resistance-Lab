@@ -351,7 +351,7 @@ export function DetectionPage() {
               </p>
             </div>
             {workspace.models.filter((candidate) => candidate.purpose === 'detection').length > 0 && (
-              <div className="field" style={{ minWidth: 200 }}>
+              <div className="field">
                 <label htmlFor="detectionModelSelect">Detection model</label>
                 <select
                   id="detectionModelSelect"

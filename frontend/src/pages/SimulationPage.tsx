@@ -355,7 +355,7 @@ export function SimulationPage() {
             </p>
           </div>
           {workspace.datasets.length > 0 && (
-            <div className="field" style={{ minWidth: 230 }}>
+            <div className="field">
               <label htmlFor="simDatasetSelect">Active dataset</label>
               <select
                 id="simDatasetSelect"
