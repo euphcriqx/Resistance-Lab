@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 from typing import Any
 
@@ -34,9 +35,15 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
     )
     app.state.db = database
 
+    configured_origins = os.environ.get("RESISTANCE_LAB_CORS_ORIGINS")
+    allowed_origins = (
+        [origin.strip() for origin in configured_origins.split(",") if origin.strip()]
+        if configured_origins
+        else ["http://localhost:5173", "http://127.0.0.1:5173"]
+    )
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_origins=allowed_origins,
         allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],

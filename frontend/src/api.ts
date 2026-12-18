@@ -17,6 +17,12 @@ import type {
   UnseenPredictionResponse,
 } from './types';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
+function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
+
 export class ApiError extends Error {
   status: number;
   details: unknown;
@@ -57,6 +63,11 @@ async function parseError(response: Response): Promise<ApiError> {
   const text = await response.text();
   let message = text || `Request failed with status ${response.status}.`;
   let details: unknown = undefined;
+  const contentType = response.headers.get('content-type') ?? '';
+  if (contentType.includes('text/html') || /^\s*<!doctype html/i.test(text)) {
+    message = `The API returned an HTML page (HTTP ${response.status}). Check the backend URL and deployment settings.`;
+    return new ApiError(message, response.status);
+  }
   try {
     const parsed = JSON.parse(text) as { detail?: unknown; errors?: unknown };
     if (parsed.detail !== undefined) message = formatDetail(parsed.detail);
@@ -70,7 +81,7 @@ async function parseError(response: Response): Promise<ApiError> {
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, options);
+    response = await fetch(apiUrl(path), options);
   } catch {
     throw new ApiError('Cannot reach the Resistance Lab backend. Start the FastAPI server.', 0);
   }
@@ -152,7 +163,7 @@ export const api = {
   async downloadDatasetCsv(datasetId: string): Promise<Blob> {
     let response: Response;
     try {
-      response = await fetch(`/api/datasets/${encodeURIComponent(datasetId)}/export`);
+      response = await fetch(apiUrl(`/api/datasets/${encodeURIComponent(datasetId)}/export`));
     } catch {
       throw new ApiError('Cannot reach the Resistance Lab backend. Start the FastAPI server.', 0);
     }

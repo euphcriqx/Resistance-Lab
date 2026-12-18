@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: resistance-lab-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: RESISTANCE_LAB_DB_PATH
+        value: /tmp/resistance_lab.db
+      - key: RESISTANCE_LAB_CORS_ORIGINS
+        value: http://localhost:5173,http://127.0.0.1:5173,https://ohmsense.netlify.app

@@ -109,6 +109,20 @@ npm run dev
 
 Vite serves <http://127.0.0.1:5173> and proxies `/api` to `http://127.0.0.1:8765`.
 
+### Deploy the frontend on Netlify and the API on Render
+
+Netlify serves the React frontend; FastAPI must run as a separate public web service. This repository includes `render.yaml` for the API service.
+
+1. Commit and push the project to GitHub, including `render.yaml` and the API URL configuration changes.
+2. In Render, create a **Blueprint** from this GitHub repository and deploy the `resistance-lab-api` web service described in `render.yaml`.
+3. When the service is live, open `https://<your-render-service>.onrender.com/api/health`. It should return JSON with `"status": "ok"`.
+4. In Netlify, open the site's environment variables and set `VITE_API_BASE_URL` to the Render service's base URL, for example `https://resistance-lab-api.onrender.com` (do not add `/api`). The CORS allowlist in Render must include the exact Netlify site origin.
+5. Trigger a new Netlify deploy so Vite builds the frontend with the API URL. Open the site and import a labeled CSV to use analysis, training, evaluation, and prediction.
+
+The included Render service uses its free plan and stores SQLite at `/tmp/resistance_lab.db`. Free instances can sleep and their local files are temporary, so uploaded datasets and trained models may be lost after a restart or spin-down; re-import the CSV when needed. For persistent SQLite data, use a paid Render web service with a persistent disk and set `RESISTANCE_LAB_DB_PATH` to a path on that disk (for example `/var/data/resistance_lab.db`). New ngspice simulations require ngspice to be installed on the API host; the included Python service does not install it, so use CSV import unless you configure a host/container with ngspice.
+
+The frontend reads `VITE_API_BASE_URL` at build time. Local development leaves it unset and continues to use the Vite `/api` proxy.
+
 ---
 
 ## Workspace workflow
