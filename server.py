@@ -11,13 +11,14 @@ from __future__ import annotations
 
 import os
 
+print("[startup] Python launcher started; importing uvicorn", flush=True)
 import uvicorn
 
 
 def main() -> None:
     port = int(os.environ.get("PORT", os.environ.get("RESISTANCE_LAB_PORT", "8765")))
     host = os.environ.get("HOST", "127.0.0.1")
-    print(f"Resistance Lab at http://{host}:{port}")
+    print(f"[startup] Starting uvicorn on {host}:{port}", flush=True)
     uvicorn.run("backend.main:app", host=host, port=port, reload=False)
 
 

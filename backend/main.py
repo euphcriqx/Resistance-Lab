@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+print("[startup] Loading FastAPI and application dependencies", flush=True)
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
@@ -18,11 +19,14 @@ from .database import Database
 from .errors import AppError
 from .routers import datasets, models, system
 
+print("[startup] Application dependencies loaded", flush=True)
 logger = logging.getLogger("resistance_lab")
 
 
 def create_app(db_path: str | Path | None = None) -> FastAPI:
+    print("[startup] Initializing database", flush=True)
     database = Database(Path(db_path) if db_path is not None else resolve_db_path())
+    print("[startup] Database initialized; configuring API", flush=True)
     app = FastAPI(
         title="Resistance Lab API",
         version="1.0.0",
@@ -112,3 +116,4 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
 
 
 app = create_app()
+print("[startup] API configured; waiting for server startup", flush=True)
